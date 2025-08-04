@@ -10,8 +10,6 @@ import { clearCart } from "@/features/cart/cartSlice";
 import { validateCheckoutForm } from "@/utils/validation";
 import { addOrder } from "@/features/orders/ordersSlice";
 
-
-
 const CheckoutPage = () => {
   const { items } = useSelector((state: RootState) => state.cart);
   const dispatch = useDispatch();
@@ -60,7 +58,7 @@ const CheckoutPage = () => {
 
     dispatch(addOrder(order));
     dispatch(clearCart());
-    router.push(`/checkout/success?orderId=${order.id}`);
+    router.push(`/checkout/success/${order.id}`);
   };
 
   if (items.length === 0) {

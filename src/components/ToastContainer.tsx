@@ -15,7 +15,7 @@ export default function Toast() {
       pauseOnFocusLoss
       draggable
       pauseOnHover
-      theme="light"
+      theme="colored"
     />
   );
 }

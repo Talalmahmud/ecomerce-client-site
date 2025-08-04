@@ -6,11 +6,12 @@ export const metadata: Metadata = {
   description: "Thank you for your order",
 };
 
-export default function CheckoutSuccessPage({
-  searchParams,
+export default async function CheckoutSuccessPage({
+  params,
 }: {
-  searchParams: { orderId: string };
+  params: Promise<{ id: string }>;
 }) {
+  const { id } = await params;
   return (
     <section className="py-12">
       <div className="container mx-auto px-4">
@@ -33,8 +34,7 @@ export default function CheckoutSuccessPage({
           </div>
           <h1 className="text-2xl font-bold mb-4">Thank You for Your Order!</h1>
           <p className="mb-6">
-            Your order has been placed successfully. Order ID:{" "}
-            {searchParams.orderId}
+            Your order has been placed successfully. Order ID: {id}
           </p>
           <div className="flex flex-col sm:flex-row justify-center gap-4">
             <Link

@@ -48,14 +48,7 @@ const OrdersPage = () => {
               <tbody>
                 {orders.map((order) => (
                   <tr key={order.id} className="border-b">
-                    <td className="py-4 px-4">
-                      <Link
-                        href={`/orders/${order.id}`}
-                        className="text-blue-600 hover:underline"
-                      >
-                        {order.id}
-                      </Link>
-                    </td>
+                    <td className="py-4 px-4">{order.id}</td>
                     <td className="py-4 px-4">
                       {format(new Date(order.date), "MMM dd, yyyy")}
                     </td>
